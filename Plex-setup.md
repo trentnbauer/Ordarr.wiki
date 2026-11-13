@@ -28,8 +28,9 @@ to ten connections and 1,000 discovered libraries per connection are supported.
 **This checks connectivity and library read access only.** A server may allow read
 access from a trusted network even with an invalid token. The check does not prove
 Plex account identity, ownership or playlist write permission. Use account sign-in below
-to verify the connected Plex identity. Other-user selection, media scans/matching and
-publishing are not implemented yet. No Plex
+to verify the connected Plex identity. Other-user selection, matching and publishing are not implemented yet.
+The [library browser](Library-browser) can fetch individual movie/episode pages; it
+is not a complete matching scan. No Plex
 media, users, server settings or playlists are modified by this milestone. Removing
 an Ordarr connection is local only; revoke an exposed token separately through Plex.
 Manual tokens may expire or be revoked; follow [Plex's token guidance](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
@@ -80,3 +81,7 @@ sign-in or server compatibility is claimed as live-verified.
 
 
 See [Security and backups](Security-and-backups) for credential storage and recovery.
+
+## Browse library metadata
+
+Movie and show sections now offer a **Browse** link. See [Library browser](Library-browser) for explicit paging, cache behavior and limits.

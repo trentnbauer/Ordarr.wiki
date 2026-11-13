@@ -111,3 +111,24 @@ A disposable live Plex server is still needed to validate minimum-version behavi
 real library access restrictions, zero-library users, legacy/current pagination,
 expired tokens and account identity before claiming real-service compatibility.
 Media matching ambiguity and availability tests belong to the pending matching milestone.
+
+## Movie and episode pagination (14 November 2026)
+
+The official `GET /library/sections/{sectionId}/all` operation returns
+`mediaContainerWithMetadata`. The API Info types table defines `movie=1` and
+`episode=4`; the documented media-query filter uses `type`. Ordarr uses those filters
+to request movies or flattened individual episodes from a show library. No media
+write endpoints or undocumented sort fields are used.
+
+The existing pagination contract is applied to both headers and body. The adapter
+reads metadata `ratingKey`, `type`, `title`, `year`, `grandparentTitle`,
+`grandparentRatingKey`, `parentIndex`, and `index`; absent numbering is not guessed.
+Plex's section examples show both integer and string container `size` values, so
+strict non-negative decimal forms of both are accepted. Response `librarySectionID`
+is checked when present. Duplicate item IDs, offset/total/header conflicts, wrong
+media types, excessive responses and reflected tokens fail without replacing cache.
+
+Live checks still need to cover actual server versions, type-4 flattening, restricted
+library access, libraries changing during paging, large metadata payloads and special/
+alternate episode numbering. These remain fixture-backed behaviors, not real-server
+compatibility claims.

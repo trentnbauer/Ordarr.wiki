@@ -211,16 +211,48 @@ Validated on 14 November 2026 in the managed Linux amd64 environment:
 - Environment settings/publication were not changed. No new GitHub Actions result
   was inspected; local commands corresponding to its checks passed.
 
+## Movie/episode page browser (14 November 2026)
+
+- The ordinary race-enabled Go suite passed **48 top-level tests**, with one optional
+  account browser case skipped; that case was enabled separately and passed. All 49
+  top-level cases were exercised across those runs. Formatting, vet and native build
+  passed. Focused adapter/store checks were rerun after final hardening.
+- New cases cover movies and flattened individual episodes, specials, absent numbering,
+  numeric/quoted container counts, body/header pagination, actual-size next offsets,
+  wrong library/type/offset, duplicates, changing totals, stale requests, malformed and
+  reflected metadata, source-file path omission, persistent cache/history and deletion
+  cleanup. Failed fetches preserve the last good page; stale writes cannot replace it.
+- Linked-account media reads obtain the current server-scoped token. A failed account
+  verification never contacts PMS and leaves cached results intact and marked stale.
+- The manual Plex browser suite passed movie/episode paging, Previous/Next, failed
+  refresh retention, mobile layout, and cached reads after application restart without
+  contacting Plex. The account and collection browser suites, native smoke and
+  Compose replacement smoke passed. All Plex integration tests used disposable
+  fixtures; no live Plex media library was read.
+- The image `ordarr:0.5.0-dev`, ID
+  `sha256:e089959b8304aaf3807f712dcacc4e1900912735c63418cdd9d5e122feffd8ef`,
+  built and passed Compose smoke. The isolated smoke project and volume were removed.
+  Before upgrading the normal instance, its stopped schema-4 data was backed up at
+  `/workspace/ordarr-backups/pre-media-ntf7NT/data`. The checked schema-5 snapshot is
+  in `after-migration` alongside it. SQLite integrity, all existing rows, account/server
+  credentials, canonical entries and the encryption key were preserved. The normal
+  instance is healthy and its existing named volume remains in use.
+- Idle measurements: **87,283,322 bytes (83.24 MiB)** local image,
+  **12,740 KiB (12.44 MiB)** process RSS and three five-second CPU
+  samples of 0.000%, 0.000%, 0.000% of one core. These are not load results;
+  the previously documented nested-cgroup limitation still applies.
+- Technical documentation was moved into this wiki. The repository README is 22 lines;
+  repository technical-guide paths retain short links here. Agent instructions, product
+  requirements and the implementation checklist remain with the source.
+
 ## Limits
 
-Manual Plex connections, library discovery, the documented JWT/PIN/JWK account flow,
-nonce refresh, verified connected-account identity and explicit server-resource
-connections are implemented. Other-user enumeration/permission checks, paginated
-movie/episode scans, matching, ambiguity resolution, availability and playlist sync
-remain unimplemented. Provider metadata search, import/export and subscriptions also
-remain open. The combined libraries/users and authentication/ambiguity checklist items
-remain unchecked. No live Plex, Jellyfin or *arr instance has been verified; see
-[Plex API evidence](Plex-API) for API assumptions and remaining real-service checks. Unmatched entries
-have no inferred availability or release status. No MVP release is tagged or registry
-image published. This is not a full security audit or production load test. Password
-change/recovery, external key management/rotation and distribution licensing remain open.
+Movie/episode paging is implemented as an explicit, bounded page browser. It is not
+a complete or consistent matching scan and does not establish playability, media
+availability or provider identity. Provider-ID matching, manual ambiguity resolution,
+per-destination availability, playlist sync, import/export and subscriptions remain
+open. Other-user enumeration and permission checks also remain open. No live Plex,
+Jellyfin or *arr instance has been verified. See [Plex API evidence](Plex-API) for
+protocol assumptions and required live checks. No MVP release or registry image is
+published. Password change/recovery, external key management/rotation, licensing and
+full production security/load validation remain outstanding.

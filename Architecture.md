@@ -119,3 +119,21 @@ Plex credentials are required for the foundation. Follow TODO.md in phase order.
   and 20 addresses per server. No untrusted response address is followed implicitly.
 - API origins are fixed in production. HTTP fixtures replace only the transport in
   tests; production exposes no environment setting for simulated account endpoints.
+
+## Paged Plex metadata browsing
+
+Migration 005 adds a per-connection/library last-good page and bounded offset history.
+Only a CSRF-protected POST fetches data; GET renders local cache. Source connection
+revisions and cache revisions are checked before network work and again at commit.
+Account-linked requests use verified resource tokens. Failure updates status only;
+metadata is replaced atomically after a valid response. A successful library-list
+refresh removes caches for sections no longer accessible; connection removal cascades
+all its page caches. Canonical collection rows are never read as availability inputs
+or modified by this browser.
+
+The adapter uses the documented section `/all` endpoint with movie type 1 or episode
+type 4, pagination headers/parameters and no assumed unsupported sort field. It rejects
+malformed, duplicate, oversized or wrong-type metadata. Container counts support both
+JSON numbers and quoted decimal integers used in Plex's examples. Unknown optional
+fields are ignored, so local media file paths are not retained. No complete catalogue
+or consistent cross-page snapshot is claimed; matching needs its own validation.

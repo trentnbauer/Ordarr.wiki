@@ -21,6 +21,6 @@ docker compose exec ordarr /usr/local/bin/ordarr healthcheck
 docker compose down
 ```
 
-The locally built image tag is `ordarr:0.4.0-dev`; no registry release is published.
+The locally built image tag is `ordarr:0.5.0-dev`; no registry release is published.
 
 See [Configuration](Configuration) for network/HTTPS settings and [Security and backups](Security-and-backups) before upgrading.

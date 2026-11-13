@@ -4,6 +4,7 @@
 - [Getting started](Getting-started)
 - [Collections](Collections)
 - [Plex setup](Plex-setup)
+- [Library browser](Library-browser)
 - [Configuration](Configuration)
 - [Security and backups](Security-and-backups)
 
