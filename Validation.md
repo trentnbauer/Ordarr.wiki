@@ -310,3 +310,18 @@ The Frames-derived GitHub workflow passed native amd64 and arm64 image/persisten
 checks and the Go foundation job on `954da2f`. Release labels are configured. Registry
 promotion is tested by helpers but only considered published after a tag workflow
 successfully pushes and verifies the multi-architecture manifest.
+
+The final portable-range identifier bound regression also passes. Final local
+candidate image `sha256:b7ba8223af13e9cb107c0c205879cb234564b321036e054238b17912c5ff7c29`
+is 88,005,338 bytes, process RSS 14,132 KiB, and idle five-second CPU samples
+0.0%, 0.194%, 0.0% under the same conditions. Existing Compose instance is healthy
+on this image. Development candidate [v0.7.0-rc.1](https://github.com/trentnbauer/Ordarr/releases/tag/v0.7.0-rc.1)
+points to `47fe624`; its release workflow reruns the full foundation and both native
+image persistence checks before registry promotion. Licensing is the only open
+Phase 0 item; Phase 8 and later features remain out of scope.
+
+**Registry publication verified:** [Create Docker Container run 43516251112](https://github.com/trentnbauer/Ordarr/actions/runs/43516251112)
+passed: foundation 55s, native amd64 image/persistence 1m36s, native arm64
+image/persistence 1m55s, tested-digest manifest publication 13s. Published
+`ghcr.io/trentnbauer/ordarr:0.7.0-rc.1`; the promotion job verified both Linux
+architectures. No stable `latest` tag was advanced by this prerelease.
