@@ -1,0 +1,15 @@
+[Home](Home)
+
+**Using Ordarr**
+- [Getting started](Getting-started)
+- [Collections](Collections)
+- [Plex setup](Plex-setup)
+- [Configuration](Configuration)
+- [Security and backups](Security-and-backups)
+
+**Development**
+- [Development](Development)
+- [Architecture](Architecture)
+- [Plex API](Plex-API)
+- [Validation](Validation)
+- [To-do list](https://github.com/trentnbauer/Ordarr/blob/main/TODO.md)
