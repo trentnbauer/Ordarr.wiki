@@ -256,3 +256,27 @@ Jellyfin or *arr instance has been verified. See [Plex API evidence](Plex-API) f
 protocol assumptions and required live checks. No MVP release or registry image is
 published. Password change/recovery, external key management/rotation, licensing and
 full production security/load validation remain outstanding.
+
+## MVP integration milestone — 2026-11-14
+
+Added exact provider matching, complete staged scans, manual resolution, account-owned
+managed playlists, durable background jobs/scheduling, approval policies, YAML/JSON
+import/export and safe HTTPS subscriptions. Unit/race tests cover ambiguity, missing
+files, last-good catalogue retention, interrupted playlist writes/retry, repeats,
+unrelated-playlist protection, missing-then-indexed insertion, unchanged sync without
+writes, stable source identities, approval/fork rules and durable job recovery.
+Production API behaviour is exercised using disposable HTTP fixtures. No live Plex
+account/server has been exercised; see Playlist-sync for explicit remaining checks.
+
+The repository remains unlicensed pending the owner's distribution licence choice;
+no licence grant is inferred. No release tag is created while that decision is open.
+
+MVP build `ordarr:0.6.0-dev`: full race suite, vet, native build, browser editor/file
+upload/export, Plex browser and optional account browser fixtures passed. Isolated
+Compose setup/login/key+collection persistence across container replacement passed.
+Existing instance upgraded schema 5→8; stopped-volume snapshot integrity `ok`.
+Non-root/read-only runtime measured 87,878,266 image bytes, 13,632 KiB process RSS,
+and three five-second CPU samples 0.0%, 0.198%, 0.0% of one core (empty instance,
+background worker enabled; nested Docker cgroup statistics are shared and unused).
+Backup snapshot: `/workspace/ordarr-backups/mvp-complete-data` in the build workspace.
+Keep the SQLite database and `credentials.key` together when backing up/restoring.

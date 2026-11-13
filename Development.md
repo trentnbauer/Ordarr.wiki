@@ -82,3 +82,26 @@ transactional and test upgrade, failure and persistence behavior.
 Never commit credentials, local `.env`, database files or generated binaries. Do not
 log tokens, passwords, request bodies or session cookies. The repository owner has
 not selected a distribution licence; do not assume an open-source licence grant.
+
+## Container publishing and versions
+
+Workflows and shell helpers adapted from `trentnbauer/frames` commit
+`c347c72138245dba116cb2117a45e4e4bef9585f`. CI builds native amd64 and arm64 images
+on GitHub runners and runs Ordarr's authenticated Compose persistence smoke test
+against each exact image. Release builds stage content-addressed digests; the
+publisher combines only the tested digests into a GHCR manifest, without rebuilding.
+Registry: `ghcr.io/trentnbauer/ordarr`. No additional registry secret is required;
+Actions uses `GITHUB_TOKEN` with packages write permission for release jobs.
+
+PRs choose exactly one label: `release: fix`, `release: minor`, `release: major`, or
+`release: none`. A merged PR can create its next version only after tests pass.
+Direct pushes run checks without creating a release. Manually pushed `v…` tags run
+the same native checks and publisher. Semantic version, major/minor aliases and latest
+are derived by Docker metadata; prereleases do not replace stable latest. Configure
+branch protection to require CI and Release label if desired. Repository/package
+permissions and hosted runner availability are controlled in GitHub, not here.
+
+Set `ORDARR_IMAGE=ghcr.io/trentnbauer/ordarr:<version>` with Compose to deploy a
+published image. Leave it unset to use the local development image. Shell helper
+unit tests and actionlint validate the release wiring locally; hosted ARM64 execution
+and registry publishing are only verified when the GitHub workflows actually run.

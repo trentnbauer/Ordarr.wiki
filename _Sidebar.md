@@ -14,3 +14,5 @@
 - [Plex API](Plex-API)
 - [Validation](Validation)
 - [To-do list](https://github.com/trentnbauer/Ordarr/blob/main/TODO.md)
+- [Matching and playlist sync](Playlist-sync)
+- [Portable files and subscriptions](Portable-format)
