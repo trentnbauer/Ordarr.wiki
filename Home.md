@@ -7,6 +7,9 @@ Welcome to the Ordarr wiki! Ordarr is a self-hosted watch-order manager for movi
 - [Getting started](Getting-started): Docker installation and first administrator setup.
 - [Collections](Collections): editing, repeated entries, ranges and ordering.
 - [Plex setup](Plex-setup): manual connections, account sign-in and server selection.
+- [Matching and playlist sync](Playlist-sync): availability, ownership and recovery.
+- [Portable format](Portable-format): import/export and subscription policies.
+- [Sonarr / Radarr](Acquisition): optional requests, approvals and automation.
 - [Library browser](Library-browser): fetch and page movies or individual episodes.
 - [Configuration](Configuration): environment variables, HTTPS and deployment settings.
 - [Security and backups](Security-and-backups): credentials, persistent data and recovery.

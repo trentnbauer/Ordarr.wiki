@@ -3,7 +3,7 @@
 ## Credential storage
 
 
-Tokens, Ed25519 private keys, pending PIN codes and server resource credentials are AES-256-GCM encrypted in SQLite with fresh nonces and connection-bound
+Sonarr/Radarr API keys, Plex tokens, Ed25519 private keys, pending PIN codes and server resource credentials are AES-256-GCM encrypted in SQLite with fresh nonces and connection-bound
 associated data. The 32-byte `credentials.key` is generated atomically in the persistent
 data directory, mode 0600. It must be backed up **with the matching database** and
 kept private. Startup refuses to replace a missing key when saved credentials exist,

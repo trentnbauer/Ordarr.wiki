@@ -269,7 +269,7 @@ Production API behaviour is exercised using disposable HTTP fixtures. No live Pl
 account/server has been exercised; see Playlist-sync for explicit remaining checks.
 
 The repository remains unlicensed pending the owner's distribution licence choice;
-no licence grant is inferred. No release tag is created while that decision is open.
+no licence grant is inferred. Development release candidates do not grant a distribution licence.
 
 MVP build `ordarr:0.6.0-dev`: full race suite, vet, native build, browser editor/file
 upload/export, Plex browser and optional account browser fixtures passed. Isolated
@@ -280,3 +280,33 @@ and three five-second CPU samples 0.0%, 0.198%, 0.0% of one core (empty instance
 background worker enabled; nested Docker cgroup statistics are shared and unused).
 Backup snapshot: `/workspace/ordarr-backups/mvp-complete-data` in the build workspace.
 Keep the SQLite database and `credentials.key` together when backing up/restoring.
+
+## Phase 7 development candidate — 2026-11-14
+
+Sonarr/Radarr production v3 adapters and management UI now cover exact provider
+lookups, root/profile discovery, monitored/queue/download status, manually approved
+whole-media requests, service+collection automation opt-ins, default approval,
+rolling request limits, exclusions, durable attempt audit and deduplication. Unknown
+POST outcomes reconcile by exact ID without blindly repeating writes. Fixtures test
+both adapters; the browser exercises Radarr discovery, disabled defaults, explicit
+profile/root choices, proposal, approval and background execution. The same browser
+run also uploads/exports portable files and preserves repeated entries. Source updates
+now include actual addition/removal/change/reorder counts and configurable intervals.
+
+All 66 top-level Go tests are exercised across the full race suite and separately
+enabled account-browser fixture (the latter skips in the default suite). Vet, native
+build, browser editor/import/acquisition, Plex browser, account browser, workflow
+script tests and actionlint pass. Production image/isolated Compose recreation and
+persistence checks pass. Existing database upgraded schema 8→10; stopped snapshot
+integrity is `ok`. No live Plex/Sonarr/Radarr connection exists in this environment.
+
+`ordarr:0.7.0-dev`, image `sha256:5f998a8359d1bad9c7c32712e416e25f06172c07177b8a9ccefa8858b416129b`:
+88,001,242 bytes; process RSS 13,828 KiB; three five-second idle samples each 0.0%
+of one CPU core. Empty instance, background worker enabled, no scheduled services.
+Nested Docker reports a shared cgroup, so these are direct process measurements.
+Snapshot `/workspace/ordarr-backups/phase7-complete-data` includes schema 10 and key.
+
+The Frames-derived GitHub workflow passed native amd64 and arm64 image/persistence
+checks and the Go foundation job on `954da2f`. Release labels are configured. Registry
+promotion is tested by helpers but only considered published after a tag workflow
+successfully pushes and verifies the multi-architecture manifest.

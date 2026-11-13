@@ -1,5 +1,12 @@
 # Foundation decisions
 
+Current implementation extends through Phase 7: complete Plex catalogues and exact
+matching, managed playlist reconciliation, durable jobs, portable files/subscriptions,
+and guarded Sonarr/Radarr requests. See [Playlist sync](Playlist-sync),
+[Portable format](Portable-format) and [Acquisition](Acquisition). The milestone notes
+below record decisions as they were made; earlier future-work statements are historical.
+
+
 - Use Go, server-rendered `html/template` forms, embedded CSS, and SQLite. HTMX is
   unnecessary for setup and authentication and can be introduced when collection
   editing needs progressive enhancement. There is no frontend build dependency.

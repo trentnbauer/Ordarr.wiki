@@ -21,6 +21,19 @@ docker compose exec ordarr /usr/local/bin/ordarr healthcheck
 docker compose down
 ```
 
-The locally built image tag is `ordarr:0.5.0-dev`; no registry release is published.
+The locally built image tag is `ordarr:0.7.0-dev`; development registry candidates are published by the version-tag workflow.
 
 See [Configuration](Configuration) for network/HTTPS settings and [Security and backups](Security-and-backups) before upgrading.
+
+
+The Phase 7 development candidate is `v0.7.0-rc.1`:
+
+```sh
+ORDARR_IMAGE=ghcr.io/trentnbauer/ordarr:0.7.0-rc.1 docker compose up -d --no-build --wait
+```
+
+This uses the native amd64/arm64 images tested by GitHub Actions. Wait for the
+[container workflow](https://github.com/trentnbauer/Ordarr/actions/workflows/release.yml)
+to complete before pulling a newly created tag. See release notes for compatibility
+limits. Registry access may require GitHub package authentication depending on the
+package's visibility. The local quick-start build above remains available.

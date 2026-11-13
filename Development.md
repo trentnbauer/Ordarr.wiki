@@ -57,7 +57,7 @@ when enabled. It never opens a real Plex sign-in page or uses real credentials.
 In a managed cloud build requiring a proxy CA:
 
 ```sh
-docker build --secret id=proxy_ca,src="$CODEX_PROXY_CERT" -t ordarr:0.5.0-dev .
+docker build --secret id=proxy_ca,src="$CODEX_PROXY_CERT" -t ordarr:0.7.0-dev .
 ```
 
 The optional BuildKit secret supplies trust during dependency download without placing
