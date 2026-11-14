@@ -23,3 +23,29 @@ Sessions expire after 24 hours, are hashed in SQLite and revoked on logout. At m
 sessions are retained. Authentication POSTs are limited to five per source IP per minute;
 behind a reverse proxy clients share the proxy's limit. Limits reset on restart. Logs
 contain fixed lifecycle/error events, never request bodies, credentials, or cookies.
+
+## Export the running deployment to Compose
+
+In Settings → Instance, choose **Export Compose .env**. The authenticated download
+contains only `ORDARR_BIND_IP`, `ORDARR_PORT`, `ORDARR_IMAGE`,
+`ORDARR_SECURE_COOKIES` and `TZ`. The Compose example passes the selected publication
+settings/image into Ordarr so the export reflects its launcher configuration rather
+than guessing from the container's internal listen address.
+
+Use the downloaded file with the repository's Compose file:
+
+```sh
+docker compose --env-file ordarr.env up -d
+```
+
+Shell environment variables still take precedence over env-file values. When built
+locally, keep the corresponding local image or allow Compose to build it from this
+checkout; a local development tag is not necessarily published to a registry.
+
+This file configures deployment, not the application database. Preserve/restore the
+persistent volume (SQLite plus `credentials.key`) for collections, service connections,
+credentials, approvals and policies. The export intentionally does not dump arbitrary
+process variables, service tokens, encryption keys, or host data-directory paths.
+Container listen/data paths remain defined by Compose. Launchers other than the
+supplied Compose example can pass the same metadata variables; without them, host
+bind/port default to loopback/8080 and must be reviewed before importing.

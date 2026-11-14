@@ -9,6 +9,7 @@ Welcome to the Ordarr wiki! Ordarr is a self-hosted watch-order manager for movi
 - [Plex setup](Plex-setup): manual connections, account sign-in and server selection.
 - [Matching and playlist sync](Playlist-sync): availability, ownership and recovery.
 - [Portable format](Portable-format): import/export and subscription policies.
+- [Jellyfin](Jellyfin): user-scoped discovery, scans and matching (publishing pending).
 - [Sonarr / Radarr](Acquisition): optional requests, approvals and automation.
 - [Library browser](Library-browser): fetch and page movies or individual episodes.
 - [Configuration](Configuration): environment variables, HTTPS and deployment settings.

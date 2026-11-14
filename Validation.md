@@ -325,3 +325,46 @@ passed: foundation 55s, native amd64 image/persistence 1m36s, native arm64
 image/persistence 1m55s, tested-digest manifest publication 13s. Published
 `ghcr.io/trentnbauer/ordarr:0.7.0-rc.1`; the promotion job verified both Linux
 architectures. No stable `latest` tag was advanced by this prerelease.
+
+## Jellyfin discovery/matching and Compose export — 2026-11-14
+
+Added read-only Jellyfin user-scoped connections, encrypted tokens, library discovery,
+complete staged/paginated catalogue scans, movie and series/episode provider matching,
+manual resolution, and explicit matched/missing/unmatched states. Fixtures cover
+ambiguous IDs, series-vs-episode identity, failed scans, user identity changes, stale
+connection revisions, mapping invalidation, redaction, key-loss protection and local
+removal without remote writes. Browser coverage includes connection, background scan,
+manual mapping, failed-scan retention and mobile layout. Playlist publishing/playback
+verification remain unfinished. A disposable official Jellyfin 10.11.0 check was
+attempted but could not complete startup validation within workspace disk constraints;
+its temporary container/image were removed. **No live Jellyfin adapter compatibility
+is claimed.** See [Jellyfin](Jellyfin) for official API evidence and pending checks.
+
+Settings now downloads `ordarr.env` containing an explicit deployment-variable
+allowlist. Tests verify authentication, exclusion of secrets/host data paths, literal
+quoting, line-injection rejection, and successful `docker compose --env-file … config`
+round trips with non-default host bind/port, secure cookies, image and timezone.
+The browser verifies the actual download and filename. Runtime Compose metadata is
+forwarded explicitly, so exported host publication values match the launcher.
+
+The merged dependency update `b9c29e0`, `golang.org/x/crypto` v0.45.0→v0.52.0, was
+checked in a separate exact-source snapshot: vet, all race tests, native build, browser
+login/editor/acquisition checks, production Docker build and isolated Compose
+persistence/recreation checks passed. Both versions require Go 1.25; bcrypt.go is
+unchanged. The snapshot's native build used `-buildvcs=false` because archives lack
+git metadata. The merged GitHub workflow also passed foundation, native amd64/arm64
+image tests and registry promotion: [run 43549552441](https://github.com/trentnbauer/Ordarr/actions/runs/43549552441).
+
+Updated runtime `ordarr:0.8.0-dev`, image
+`sha256:db0d2ccab0b519b2980c7ec0750f98e267c3620108e1824a4ef1519d79e8e5ba`:
+88,116,154 bytes, process RSS 14,316 KiB and three five-second idle samples
+0.0%, 0.0%, 0.189% of one CPU core (empty instance; background worker enabled;
+direct process stats because nested Docker cgroup statistics are shared).
+Production Compose export/persistence/recreation checks pass. The existing runtime
+migrated schema 10→11; stopped snapshot integrity is `ok`, the credential key is
+unchanged, and collection/entry/Plex/account/arr row counts are preserved. Pre-upgrade
+and verified snapshots are stored under `/workspace/ordarr-backups/`.
+
+The combined updated source passes the full race suite, vet and native build with
+x/crypto v0.52.0. Browser export/download and real Compose config import are verified.
+No arbitrary process environment or encrypted service credentials are included.
