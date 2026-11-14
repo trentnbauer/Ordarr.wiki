@@ -368,3 +368,18 @@ and verified snapshots are stored under `/workspace/ordarr-backups/`.
 The combined updated source passes the full race suite, vet and native build with
 x/crypto v0.52.0. Browser export/download and real Compose config import are verified.
 No arbitrary process environment or encrypted service credentials are included.
+
+Implementation merged via [PR #4](https://github.com/trentnbauer/Ordarr/pull/4),
+merge `95d70cc`, respecting the newly enabled pull-request/status-check rules.
+PR checks passed: foundation 51s, native amd64 image checks 1m44s, native arm64
+1m41s, release label, GitGuardian and all four CodeQL language analyses.
+The running container is healthy on schema 11. Release promotion follows the merged
+PR's `release: minor` label and re-tests the exact native images before publication.
+
+Release **v0.1.0** published successfully from merge `95d70cc` via
+[run 43550760445](https://github.com/trentnbauer/Ordarr/actions/runs/43550760445):
+foundation 1m10s, native arm64 1m50s, native amd64 1m46s, and tested-digest manifest
+promotion 22s. `ghcr.io/trentnbauer/ordarr:0.1.0` contains the Compose export button
+and read-only Jellyfin matching. The download was tested against Compose parsing,
+and the exact production images passed authenticated export/persistence/recreation
+checks on both architectures before publication.

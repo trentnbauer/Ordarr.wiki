@@ -21,15 +21,15 @@ docker compose exec ordarr /usr/local/bin/ordarr healthcheck
 docker compose down
 ```
 
-The locally built image tag is `ordarr:0.7.0-dev`; development registry candidates are published by the version-tag workflow.
+The locally built image tag is `ordarr:0.8.0-dev`; development registry candidates are published by the version-tag workflow.
 
 See [Configuration](Configuration) for network/HTTPS settings and [Security and backups](Security-and-backups) before upgrading.
 
 
-The Phase 7 development candidate is `v0.7.0-rc.1`:
+The current published release is `v0.1.0` (including Compose environment export and read-only Jellyfin discovery/matching):
 
 ```sh
-ORDARR_IMAGE=ghcr.io/trentnbauer/ordarr:0.7.0-rc.1 docker compose up -d --no-build --wait
+ORDARR_IMAGE=ghcr.io/trentnbauer/ordarr:0.1.0 docker compose up -d --no-build --wait
 ```
 
 This uses the native amd64/arm64 images tested by GitHub Actions. Wait for the
